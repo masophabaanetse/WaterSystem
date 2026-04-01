@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Dashboard Map</h2>
+    <div id="map" style="height:400px;"></div>
+</div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    var map = L.map('map').setView([-26.2, 27.7], 11);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+    var leaks = JSON.parse('{{ leaks|escapejs }}');
+
+    function getColor(status) {
+        if (status === "Pending") return "red";
+        if (status === "In Progress") return "orange";
+        if (status === "Resolved") return "green";
+    }
+
+    leaks.forEach(function(leak){
+        L.circleMarker([leak.lat, leak.lng], {
+            radius: 8,
+            color: getColor(leak.status),
+            fillColor: getColor(leak.status),
+            fillOpacity: 0.8
+        })
+        .addTo(map)
+        .bindPopup("Issue: " + leak.issue + "<br>Status: " + leak.status);
+    });
+</script>
+
+{% endblock %}

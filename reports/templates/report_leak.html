@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h2>💧 Report Leak</h2>
+
+    {% if message %}
+        <p class="message">{{ message }}</p>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label>Issue Type</label><br>
+        <button type="button" onclick="selectIssue('Leak')">Leak</button>
+        <button type="button" onclick="selectIssue('Burst Pipe')">Burst Pipe</button>
+
+        <input type="hidden" name="issue_type" id="issue_type">
+
+        <br><br>
+
+        <div id="map" style="height:300px;"></div>
+
+        <input type="hidden" id="lat" name="latitude">
+        <input type="hidden" id="lng" name="longitude">
+
+        <label>📷 Upload Photo</label>
+        <input type="file" name="photo" accept="image/*" capture="camera">
+
+        <label>Description</label>
+        <textarea name="description"></textarea>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <br>
+    <button onclick="startVoice()">🎤 Speak</button>
+    <p id="voiceStatus"></p>
+</div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+var map = L.map('map').setView([-26.2, 27.7], 10);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+var marker;
+
+map.on('click', function(e){
+    if(marker) map.removeLayer(marker);
+    marker = L.marker(e.latlng).addTo(map);
+
+    document.getElementById('lat').value = e.latlng.lat;
+    document.getElementById('lng').value = e.latlng.lng;
+});
+
+function selectIssue(type){
+    document.getElementById('issue_type').value = type;
+}
+
+function startVoice(){
+    var status = document.getElementById("voiceStatus");
+    status.innerText = "🎤 Listening...";
+
+    var recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+
+    recognition.onresult = function(event){
+        document.querySelector("textarea").value = event.results[0][0].transcript;
+        status.innerText = "✅ Voice captured!";
+    };
+
+    recognition.onerror = function(){
+        status.innerText = "❌ Voice failed. Try again.";
+    };
+
+    recognition.start();
+}
+</script>
+
+{% endblock %}

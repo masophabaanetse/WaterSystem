@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Municipality System</title>
+
+    <style>
+        body { font-family: Arial; margin: 0; background: #f5f7fa; }
+
+        header {
+            background: #002f5b;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        nav {
+            background: #004080;
+            padding: 10px 30px;
+        }
+
+        nav a {
+            color: white;
+            margin-right: 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .notification-bar {
+            background: #ffcc00;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+        }
+
+        #notificationBox {
+            display: none;
+            position: absolute;
+            right: 20px;
+            top: 60px;
+            background: white;
+            border: 1px solid #ccc;
+            padding: 10px;
+            width: 250px;
+            z-index: 1000;
+            color: black;
+        }
+
+        .container { padding: 30px; }
+
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 60%;
+            border-radius: 10px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        .error { color: red; }
+        .message { color: green; }
+
+        footer {
+            background: #002f5b;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>🏛️ Municipality System</h2>
+
+    <div onclick="toggleNotifications()" style="cursor:pointer;">
+        🔔 Notifications 
+        <span style="background:red;color:white;padding:5px;border-radius:50%;">
+            {{ notifications }}
+        </span>
+    </div>
+
+    <div id="notificationBox">
+        <h4>Recent Reports</h4>
+
+        {% if notifications == 0 %}
+            <p>No reports yet</p>
+        {% else %}
+            <p>{{ notifications }} reports submitted</p>
+            <a href="/dashboard/">View on Map</a>
+        {% endif %}
+    </div>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/report/">Report</a>
+    <a href="/track/">Track</a>
+    <a href="/dashboard/">Dashboard</a>
+</nav>
+
+<div class="notification-bar">
+    ⚠️ {{ notifications }} new issues reported in your area
+</div>
+
+<div class="container">
+    {% block content %}{% endblock %}
+</div>
+
+<footer>
+    © 2026 Municipality System
+</footer>
+
+<script>
+function toggleNotifications(){
+    var box = document.getElementById("notificationBox");
+
+    if(box.style.display === "none"){
+        box.style.display = "block";
+    } else {
+        box.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>

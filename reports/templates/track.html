@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 style="text-align:center;">📊 Track Issues</h2>
+
+<form method="POST" style="text-align:center;">
+    {% csrf_token %}
+    <input type="number" name="tracking_id" placeholder="Enter reference">
+    <button type="submit">Check</button>
+</form>
+
+<hr>
+
+{% if message %}
+<p class="message" style="text-align:center;">{{ message }}</p>
+{% endif %}
+
+{% if error %}
+<p class="error" style="text-align:center;">{{ error }}</p>
+{% endif %}
+
+{% if result %}
+<div class="card" style="text-align:center;">
+    <h3>{{ result.tracking_id }}</h3>
+    <p>{{ result.issue }}</p>
+    <p><strong>{{ result.status }}</strong></p>
+    <p>2026-03-30 23:18</p>
+</div>
+{% endif %}
+
+{% endblock %}

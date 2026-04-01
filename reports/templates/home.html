@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Welcome</h2>
+    <p>Report water leaks and track progress easily.</p>
+</div>
+
+<div class="card">
+    <a href="/report/"><button>💧 Report Leak</button></a>
+    <a href="/track/"><button>📍 Track Report</button></a>
+</div>
+
+<div class="card">
+    <h3>☎️ Emergency Contacts</h3>
+
+    <p><strong>Water Services:</strong> 
+        <a href="tel:0800123456">0800 123 456</a>
+    </p>
+
+    <p><strong>Municipality Office:</strong> 
+        <a href="tel:0111237890">011 123 7890</a>
+    </p>
+
+    <p><strong>Call Back Request:</strong> 
+        <a href="tel:0800999111">0800 999 111</a>
+    </p>
+</div>
+
+{% endblock %}
